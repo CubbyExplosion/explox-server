@@ -820,8 +820,8 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, { ok: true });
       }
       if (method === 'DELETE') {
-        await usersCol.deleteOne({ _id: name });
-        return sendJson(res, { ok: true });
+        // online accounts can never be deleted - they might not belong to whoever asks
+        return sendJson(res, { ok: false, error: 'online accounts cannot be deleted' }, 403);
       }
     }
 
@@ -883,8 +883,8 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, { ok: true });
       }
       if (method === 'DELETE') {
-        await exgunUsersCol.deleteOne({ _id: name });
-        return sendJson(res, { ok: true });
+        // online accounts can never be deleted - they might not belong to whoever asks
+        return sendJson(res, { ok: false, error: 'online accounts cannot be deleted' }, 403);
       }
     }
     if (p === '/api/exgun/presence' && method === 'POST') {
