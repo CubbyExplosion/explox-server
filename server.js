@@ -225,6 +225,10 @@ const ONE_TIME_PRODUCTS = {
   super_motorcycle: { cents: 800,  name: 'Super Motorcycle', grant: { item: 'super_motorcycle' } },
   future_jet:       { cents: 199,  name: 'Future Jet',       grant: { item: 'future_jet' } },
   super_package:    { cents: 3500, name: 'Super Package',    grant: { sip: 10000, elite: 1000, items: ['super_tank','super_jet','super_motorcycle'] } },
+  // Christmas LIMITED packs (fixed items, nothing random). Only sold Dec 1 - Jan 6, see isXmasSeason() below.
+  xmas_weapons:     { cents: 600,  name: 'Christmas Weapon Pack (limited)', grant: { items: ['xmas_gingerclub','xmas_candysword','xmas_snowdagger','xmas_iciclespear','xmas_nuthammer','xmas_reindeeraxe','xmas_sackmace','xmas_frostblaster'] } },
+  xmas_armor:       { cents: 500,  name: 'Christmas Armor Set (limited)',  grant: { items: ['xmas_elfarmor','xmas_snowmanarmor','xmas_reindeerarmor','xmas_santaarmor','xmas_frozenarmor'] } },
+  xmas_all:         { cents: 900,  name: 'Christmas MEGA Pack (limited)',  grant: { sip: 25000, elite: 100, items: ['xmas_gingerclub','xmas_candysword','xmas_snowdagger','xmas_iciclespear','xmas_nuthammer','xmas_reindeeraxe','xmas_sackmace','xmas_frostblaster', 'xmas_elfarmor','xmas_snowmanarmor','xmas_reindeerarmor','xmas_santaarmor','xmas_frozenarmor'] } },
 };
 
 // Mirrors game-admin.js's own ADMIN_ACCOUNTS exactly (case-insensitive compare, same reasoning:
@@ -233,6 +237,8 @@ const ONE_TIME_PRODUCTS = {
 // (this whole server has no real login-session/token system), but that endpoint mints a Stripe
 // session for an ARBITRARY amount, so without this check anyone who found the URL could hit it
 // directly and check out for $0.01 while asking to be granted any sip/elite amount they typed in.
+// Christmas packs are only for sale from Dec 1 to Jan 6.
+function isXmasSeason() { const d = new Date(); return d.getUTCMonth() === 11 || (d.getUTCMonth() === 0 && d.getUTCDate() <= 6); }
 const ADMIN_ACCOUNTS = ['cubby explosion', 'gurnaldst'];
 function isAdminName(name) { return ADMIN_ACCOUNTS.includes(String(name || '').trim().toLowerCase()); }
 
@@ -1019,6 +1025,7 @@ const server = http.createServer(async (req, res) => {
       const oneTime = ONE_TIME_PRODUCTS[b.productId];
       const rental = RENTAL_PRODUCTS[b.productId];
       if (!oneTime && !rental) return sendJson(res, { ok: false, error: 'unknown product' }, 404);
+      if (/^xmas_/.test(String(b.productId)) && !isXmasSeason()) return sendJson(res, { ok: false, error: 'the Christmas packs are only sold Dec 1 - Jan 6' }, 410);
       try {
         const base = b.returnUrl.split('?')[0];
         const lineItem = oneTime
