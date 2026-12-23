@@ -1,0 +1,109 @@
+{
+ "items": {
+  "shirt": {
+   "label": "T-shirt",
+   "cents": 2500
+  },
+  "sticker": {
+   "label": "Sticker",
+   "cents": 500
+  }
+ },
+ "letterCents": 500,
+ "maxLetters": 12,
+ "stickerAddonCents": 300,
+ "tipMinDollars": 1,
+ "tipMaxDollars": 10,
+ "bonusSip": 100,
+ "sizes": [
+  "S",
+  "M",
+  "L",
+  "XL"
+ ],
+ "countries": [
+  "US",
+  "CA",
+  "GB",
+  "AU"
+ ],
+ "modes": [
+  "dark",
+  "light"
+ ],
+ "designs": [
+  {
+   "id": "cubby_shirt",
+   "label": "Cubby Explosion shirt",
+   "type": "shirt"
+  },
+  {
+   "id": "explox_shirt_1_character",
+   "label": "Explox character shirt",
+   "type": "shirt"
+  },
+  {
+   "id": "explox_shirt_2_vehicle",
+   "label": "Explox vehicle shirt",
+   "type": "shirt"
+  },
+  {
+   "id": "exgun_shirt_1_tank",
+   "label": "EXGUN tank shirt",
+   "type": "shirt"
+  },
+  {
+   "id": "sip_shirt_logo",
+   "label": "S.I.P. logo shirt",
+   "type": "shirt"
+  },
+  {
+   "id": "rich_shirt",
+   "label": "RICH shirt",
+   "type": "shirt"
+  },
+  {
+   "id": "death_shirt",
+   "label": "DEATH shirt",
+   "type": "shirt"
+  },
+  {
+   "id": "cubby_sticker",
+   "label": "Cubby Explosion sticker",
+   "type": "sticker"
+  },
+  {
+   "id": "rich_sticker",
+   "label": "RICH sticker",
+   "type": "sticker"
+  },
+  {
+   "id": "death_sticker",
+   "label": "DEATH sticker",
+   "type": "sticker"
+  },
+  {
+   "id": "explox_sticker_1_character",
+   "label": "Explox character sticker",
+   "type": "sticker"
+  },
+  {
+   "id": "explox_sticker_2_vehicle",
+   "label": "Explox vehicle sticker",
+   "type": "sticker"
+  },
+  {
+   "id": "exgun_sticker_1_tank",
+   "label": "EXGUN tank sticker",
+   "type": "sticker"
+  },
+  {
+   "id": "sip_sticker_logo",
+   "label": "S.I.P. logo sticker",
+   "type": "sticker"
+  }
+ ],
+ "backPrint": {
+  "cubby_shirt": ", back says CUBBY EXPLOSION"
+ }
+}

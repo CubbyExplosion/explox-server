@@ -1,0 +1,32 @@
+{
+ "exip100": {
+  "name": "100 ExIP",
+  "cents": 300,
+  "kind": "exip",
+  "amount": 100
+ },
+ "exip1000": {
+  "name": "1,000 ExIP",
+  "cents": 500,
+  "kind": "exip",
+  "amount": 1000
+ },
+ "exip100000": {
+  "name": "100,000 ExIP",
+  "cents": 1000,
+  "kind": "exip",
+  "amount": 100000
+ },
+ "mp_pass": {
+  "name": "Multiplayer server pass (monthly)",
+  "cents": 1999,
+  "kind": "pass",
+  "amount": 0
+ },
+ "member": {
+  "name": "Member pass (monthly): half price on everything",
+  "cents": 2500,
+  "kind": "member",
+  "amount": 0
+ }
+}

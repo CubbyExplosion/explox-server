@@ -1,0 +1,309 @@
+{
+ "oneTime": {
+  "sip100": {
+   "cents": 500,
+   "name": "100 S.I.P.",
+   "sip": 100,
+   "elite": 0,
+   "discountPct": 0,
+   "items": []
+  },
+  "sip500": {
+   "cents": 800,
+   "name": "500 S.I.P.",
+   "sip": 500,
+   "elite": 0,
+   "discountPct": 0,
+   "items": []
+  },
+  "sip1000": {
+   "cents": 1000,
+   "name": "1,000 S.I.P.",
+   "sip": 1000,
+   "elite": 0,
+   "discountPct": 0,
+   "items": []
+  },
+  "sip5000": {
+   "cents": 1500,
+   "name": "5,000 S.I.P.",
+   "sip": 5000,
+   "elite": 0,
+   "discountPct": 0,
+   "items": []
+  },
+  "sip10000": {
+   "cents": 2000,
+   "name": "10,000 S.I.P.",
+   "sip": 10000,
+   "elite": 0,
+   "discountPct": 0,
+   "items": []
+  },
+  "sip25000": {
+   "cents": 2100,
+   "name": "25,000 S.I.P.",
+   "sip": 25000,
+   "elite": 0,
+   "discountPct": 0,
+   "items": []
+  },
+  "sip50000": {
+   "cents": 2200,
+   "name": "50,000 S.I.P.",
+   "sip": 50000,
+   "elite": 0,
+   "discountPct": 0,
+   "items": []
+  },
+  "sip100000": {
+   "cents": 2500,
+   "name": "100,000 S.I.P.",
+   "sip": 100000,
+   "elite": 0,
+   "discountPct": 0,
+   "items": []
+  },
+  "sip1000000": {
+   "cents": 3500,
+   "name": "1,000,000 S.I.P.",
+   "sip": 1000000,
+   "elite": 0,
+   "discountPct": 0,
+   "items": []
+  },
+  "elite100": {
+   "cents": 500,
+   "name": "100 Elite Coins",
+   "sip": 0,
+   "elite": 100,
+   "discountPct": 0,
+   "items": []
+  },
+  "elite500": {
+   "cents": 800,
+   "name": "500 Elite Coins",
+   "sip": 0,
+   "elite": 500,
+   "discountPct": 0,
+   "items": []
+  },
+  "elite1000": {
+   "cents": 1000,
+   "name": "1,000 Elite Coins",
+   "sip": 0,
+   "elite": 1000,
+   "discountPct": 0,
+   "items": []
+  },
+  "elite5000": {
+   "cents": 1500,
+   "name": "5,000 Elite Coins",
+   "sip": 0,
+   "elite": 5000,
+   "discountPct": 0,
+   "items": []
+  },
+  "elite25000": {
+   "cents": 2000,
+   "name": "25,000 Elite Coins",
+   "sip": 0,
+   "elite": 25000,
+   "discountPct": 0,
+   "items": []
+  },
+  "elite50000": {
+   "cents": 2500,
+   "name": "50,000 Elite Coins",
+   "sip": 0,
+   "elite": 50000,
+   "discountPct": 0,
+   "items": []
+  },
+  "elite100000": {
+   "cents": 3500,
+   "name": "100,000 Elite Coins",
+   "sip": 0,
+   "elite": 100000,
+   "discountPct": 0,
+   "items": []
+  },
+  "elite1000000": {
+   "cents": 4500,
+   "name": "1,000,000 Elite Coins",
+   "sip": 0,
+   "elite": 1000000,
+   "discountPct": 0,
+   "items": []
+  },
+  "starter": {
+   "cents": 800,
+   "name": "Starter Pack",
+   "sip": 1000,
+   "elite": 100,
+   "discountPct": 0,
+   "items": []
+  },
+  "vip": {
+   "cents": 2500,
+   "name": "VIP Package",
+   "sip": 100000,
+   "elite": 5000,
+   "discountPct": 0,
+   "items": []
+  },
+  "vip_discount": {
+   "cents": 500,
+   "name": "VIP Discount",
+   "sip": 0,
+   "elite": 0,
+   "discountPct": 20,
+   "items": []
+  },
+  "mega": {
+   "cents": 6000,
+   "name": "Mega Bundle",
+   "sip": 2000000,
+   "elite": 2000000,
+   "discountPct": 0,
+   "items": []
+  },
+  "super_tank": {
+   "cents": 1000,
+   "name": "Super Tank",
+   "sip": 0,
+   "elite": 0,
+   "discountPct": 0,
+   "items": [
+    "super_tank"
+   ]
+  },
+  "super_armor": {
+   "cents": 1000,
+   "name": "Super Armor",
+   "sip": 0,
+   "elite": 0,
+   "discountPct": 0,
+   "items": [
+    "super_armor"
+   ]
+  },
+  "super_jet": {
+   "cents": 1500,
+   "name": "Super Jet",
+   "sip": 0,
+   "elite": 0,
+   "discountPct": 0,
+   "items": [
+    "super_jet"
+   ]
+  },
+  "super_motorcycle": {
+   "cents": 800,
+   "name": "Super Motorcycle",
+   "sip": 0,
+   "elite": 0,
+   "discountPct": 0,
+   "items": [
+    "super_motorcycle"
+   ]
+  },
+  "future_jet": {
+   "cents": 199,
+   "name": "Future Jet",
+   "sip": 0,
+   "elite": 0,
+   "discountPct": 0,
+   "items": [
+    "future_jet"
+   ]
+  },
+  "super_package": {
+   "cents": 3500,
+   "name": "Super Package",
+   "sip": 10000,
+   "elite": 1000,
+   "discountPct": 0,
+   "items": [
+    "super_tank",
+    "super_jet",
+    "super_motorcycle"
+   ]
+  },
+  "xmas_weapons": {
+   "cents": 600,
+   "name": "Christmas Weapon Pack (limited)",
+   "sip": 0,
+   "elite": 0,
+   "discountPct": 0,
+   "items": [
+    "xmas_gingerclub",
+    "xmas_candysword",
+    "xmas_snowdagger",
+    "xmas_iciclespear",
+    "xmas_nuthammer",
+    "xmas_reindeeraxe",
+    "xmas_sackmace",
+    "xmas_frostblaster"
+   ]
+  },
+  "xmas_armor": {
+   "cents": 500,
+   "name": "Christmas Armor Set (limited)",
+   "sip": 0,
+   "elite": 0,
+   "discountPct": 0,
+   "items": [
+    "xmas_elfarmor",
+    "xmas_snowmanarmor",
+    "xmas_reindeerarmor",
+    "xmas_santaarmor",
+    "xmas_frozenarmor"
+   ]
+  },
+  "xmas_all": {
+   "cents": 900,
+   "name": "Christmas MEGA Pack (limited)",
+   "sip": 25000,
+   "elite": 100,
+   "discountPct": 0,
+   "items": [
+    "xmas_gingerclub",
+    "xmas_candysword",
+    "xmas_snowdagger",
+    "xmas_iciclespear",
+    "xmas_nuthammer",
+    "xmas_reindeeraxe",
+    "xmas_sackmace",
+    "xmas_frostblaster",
+    "xmas_elfarmor",
+    "xmas_snowmanarmor",
+    "xmas_reindeerarmor",
+    "xmas_santaarmor",
+    "xmas_frozenarmor"
+   ]
+  }
+ },
+ "rentals": {
+  "rent_super_tank": {
+   "cents": 300,
+   "name": "Super Tank (weekly rental)",
+   "vehicle": "super_tank"
+  },
+  "rent_super_jet": {
+   "cents": 400,
+   "name": "Super Jet (weekly rental)",
+   "vehicle": "super_jet"
+  },
+  "rent_super_motorcycle": {
+   "cents": 250,
+   "name": "Super Motorcycle (weekly rental)",
+   "vehicle": "super_motorcycle"
+  },
+  "rent_future_jet": {
+   "cents": 350,
+   "name": "Future Jet (weekly rental)",
+   "vehicle": "future_jet"
+  }
+ }
+}

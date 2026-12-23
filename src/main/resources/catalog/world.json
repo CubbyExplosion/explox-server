@@ -1,0 +1,40 @@
+{
+ "bosses": {
+  "Mega-Bot": {"id": "mega_bot", "health": 3000, "backAfter": 600},
+  "Storm Titan": {"id": "storm_titan", "health": 2500, "backAfter": 600},
+  "Scrap King": {"id": "scrap_king", "health": 2000, "backAfter": 600},
+  "Frost Colossus": {"id": "frost_colossus", "health": 4000, "backAfter": 600},
+  "Sahara Golem": {"id": "sahara_golem", "health": 5000, "backAfter": 600},
+  "Void Serpent": {"id": "void_serpent", "health": 6000, "backAfter": 600},
+  "The Shadow King": {"id": "shadow_king", "health": 12000, "backAfter": 9000}
+ },
+ "territories": {
+  "Japan": 15,
+  "France": 15,
+  "Brazil": 15,
+  "Egypt": 15,
+  "UK": 15,
+  "Australia": 15,
+  "Canada": 15,
+  "Italy": 15,
+  "Space Station": 20
+ },
+ "forts": {
+  "north_fort": {"name": "North Fort", "gate": 275, "needed": 15, "backAfter": 7200},
+  "east_fort": {"name": "East Fort", "gate": 275, "needed": 15, "backAfter": 7200},
+  "west_fort": {"name": "West Fort", "gate": 275, "needed": 15, "backAfter": 7200},
+  "south_fort": {"name": "South Fort", "gate": 275, "needed": 20, "backAfter": 7200}
+ },
+ "lots": {
+  "godot_lot1": {"name": "Lot 1 (Small)", "price": 500},
+  "godot_lot2": {"name": "Lot 2 (Small)", "price": 800},
+  "godot_lot3": {"name": "Lot 3 (Medium)", "price": 1200},
+  "godot_lot4": {"name": "Lot 4 (Medium)", "price": 1800},
+  "godot_lot5": {"name": "Lot 5 (Medium)", "price": 2500},
+  "godot_lot6": {"name": "Lot 6 (Large)", "price": 3500},
+  "godot_lot7": {"name": "Lot 7 (Large)", "price": 5000},
+  "godot_lot8": {"name": "Lot 8 (Estate)", "price": 7000},
+  "godot_lot9": {"name": "Lot 9 (Ranch)", "price": 12000},
+  "godot_lot10": {"name": "Lot 10 (Mega)", "price": 20000}
+ }
+}
