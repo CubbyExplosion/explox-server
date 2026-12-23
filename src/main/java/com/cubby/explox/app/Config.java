@@ -1,5 +1,7 @@
 package com.cubby.explox.app;
 
+import java.net.URLEncoder;
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -21,6 +23,9 @@ public record Config(int port, String store, String mongoUri, String mongoDb,
                      String chatModel, int chatsPerHour, int chatsPerDay, boolean tutorOn, String tutorKey,
                      String tutorModel, int tutorPerHour, int tutorPerDay) {}
 
+    /** Where Atlas leaves room for the password in the address it shows. */
+    private static final String PASSWORD_PLACE = "<db_password>";
+
     /** Without a path. Unprotected http only for trying things on this computer. */
     private static final Pattern OWN_ADDRESS =
             Pattern.compile("https://[A-Za-z0-9.-]+(:\\d{1,5})?|http://(localhost|127\\.0\\.0\\.1)(:\\d{1,5})?");
@@ -28,7 +33,7 @@ public record Config(int port, String store, String mongoUri, String mongoDb,
     public static Config from(Map<String, String> env) {
         Reader r = new Reader(env);
         Config c = new Config(r.number("PORT", 4501, 0, 65535), r.text("EXPLOX_STORE", "mongo"),
-                r.text("MONGODB_URI", ""), r.text("MONGODB_DB", "explox"), r.text("STRIPE_SECRET_KEY", ""),
+                r.databaseAddress(), r.text("MONGODB_DB", "explox"), r.text("STRIPE_SECRET_KEY", ""),
                 r.text("STRIPE_WEBHOOK_SECRET", ""), r.text("EXWORLD_STRIPE_KEY", ""),
                 r.text("EXWORLD_SHOP", "").equals("on"), r.text("ADMIN_CHECKOUT_SECRET", ""),
                 r.text("CONTACT_OWNER_KEY", ""), r.text("EXWORLD_ADMIN_SECRET", ""),
@@ -78,6 +83,19 @@ public record Config(int port, String store, String mongoUri, String mongoDb,
         String text(String name, String fallback) {
             String v = env.get(name);
             return v == null || v.isBlank() ? fallback : v.strip();
+        }
+
+        /**
+         * MONGODB_URI, with MONGODB_PASSWORD in its place if it was left out. A password may then hold any
+         * character, and only one short setting is secret.
+         */
+        String databaseAddress() {
+            String address = text("MONGODB_URI", "");
+            if (!address.contains(PASSWORD_PLACE)) return address;
+            String password = text("MONGODB_PASSWORD", "");
+            check(!password.isEmpty(), "MONGODB_PASSWORD is missing");
+            String safe = URLEncoder.encode(password, StandardCharsets.UTF_8).replace("+", "%20");
+            return address.replace(PASSWORD_PLACE, safe);
         }
 
         /** Refuses anything else, so that a typing mistake cannot leave a safety switch in the wrong position. */
