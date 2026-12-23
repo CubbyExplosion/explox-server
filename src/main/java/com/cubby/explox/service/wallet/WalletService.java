@@ -33,21 +33,23 @@ public final class WalletService {
     private static final String PURCHASE = "purchase";
     private static final long KEEP_CHANGES_MS = Duration.ofDays(90).toMillis();
     private static final long DAY_MS = Duration.ofDays(1).toMillis();
-    /** Stops a crowd of fresh accounts from collecting a day's earnings each for one player. */
-    private static final long NEW_ACCOUNT_MS = Duration.ofDays(1).toMillis();
+    private static final String SET_ASIDE = "set_aside";
 
     private final WalletRepository wallets;
     private final AccountRepository accounts;
     private final EntitlementRepository entitlements;
     private final Map<Currency, Long> earnPerDay;
+    /** Stops a crowd of fresh accounts from collecting a day's earnings each for one player. */
+    private final long newAccountMs;
     private final Clock clock;
 
     public WalletService(WalletRepository wallets, AccountRepository accounts, EntitlementRepository entitlements,
-                         Map<Currency, Long> earnPerDay, Clock clock) {
+                         Map<Currency, Long> earnPerDay, Duration newAccount, Clock clock) {
         this.wallets = wallets;
         this.accounts = accounts;
         this.entitlements = entitlements;
         this.earnPerDay = earnPerDay;
+        this.newAccountMs = newAccount.toMillis();
         this.clock = clock;
     }
 
@@ -115,7 +117,7 @@ public final class WalletService {
 
     private void requireMaySend(String from, String to) {
         Long since = accounts.findWithoutSave(from).map(Account::signupAt).orElse(null);
-        Rejected.unless(since == null || clock.millis() - since >= NEW_ACCOUNT_MS, Reason.FORBIDDEN,
+        Rejected.unless(since == null || clock.millis() - since >= newAccountMs, Reason.FORBIDDEN,
                 "new accounts can send S.I.P. after one day");
         Rejected.unless(wallets.find(to).isPresent(), Reason.NOT_FOUND, "that player cannot get S.I.P. yet");
     }
@@ -146,10 +148,57 @@ public final class WalletService {
 
     /** The answer to a purchase that was already made with this id. */
     public Optional<JsonNode> repeatedPurchase(String buyer, JsonNode request, JsonNode body) {
-        return wallets.posted(id(PURCHASE, buyer, body)).map(p -> {
+        return repeated(PURCHASE, buyer, request, body);
+    }
+
+    private Optional<JsonNode> repeated(String kind, String name, JsonNode request, JsonNode body) {
+        return wallets.posted(id(kind, name, body)).map(p -> {
             checked(request, p);
-            return view(buyer);
+            return view(name);
         });
+    }
+
+    /**
+     * Takes S.I.P. out of a wallet for somebody who has to earn it first. The ledger remembers for good which part of
+     * it was bought, so whoever gets it later gets it as what it was.
+     *
+     * @param swaps where the shared world remembers what the money is for
+     */
+    public Transfer setAside(String from, String to, long amount, JsonNode request, JsonNode body,
+                             List<WalletRepository.Swap> swaps) {
+        requireMaySend(from, to);
+        var entry = new WalletRepository.Entry(id(SET_ASIDE, from, body), SET_ASIDE, List.of(from), request,
+                clock.millis(), null);
+        WalletRepository.Posted posted = checked(request, wallets.post(entry, swaps, before -> {
+            Wallet.Payment payment = before.getFirst().pay(Currency.SIP, amount);
+            return new WalletRepository.Outcome(List.of(payment.left()), Json.object()
+                    .put("earned", payment.paid().earned()).put("bought", payment.paid().bought()));
+        }));
+        return new Transfer(posted.repeated(), view(from));
+    }
+
+    public Optional<JsonNode> repeatedSetAside(String from, JsonNode request, JsonNode body) {
+        return repeated(SET_ASIDE, from, request, body);
+    }
+
+    /** What {@link #setAside} took with this request id, as it left the wallet. */
+    public Purse wasSetAside(String from, String requestId) {
+        JsonNode taken = wallets.posted(id(SET_ASIDE, from, Json.object().put("id", requestId)))
+                .orElseThrow(() -> new IllegalStateException("no money was set aside")).answer();
+        return new Purse(taken.get("earned").asLong(), taken.get("bought").asLong());
+    }
+
+    /** Pays out a part of what was set aside, for what the swaps say. Once per id, like every change. */
+    public Transfer payFromAside(String to, String kind, Purse part, JsonNode request, JsonNode body,
+                                 List<WalletRepository.Swap> swaps) {
+        var entry = new WalletRepository.Entry(id(kind, to, body), kind, List.of(to), request, clock.millis(), null);
+        WalletRepository.Posted posted = checked(request, wallets.post(entry, swaps, before ->
+                new WalletRepository.Outcome(List.of(before.getFirst().plus(Currency.SIP, part)), Json.object())));
+        return new Transfer(posted.repeated(), view(to));
+    }
+
+    public Optional<JsonNode> repeatedPayment(String to, String kind, JsonNode request, JsonNode body) {
+        return repeated(kind, to, request, body);
     }
 
     /** Puts everything bought and not yet handed out into the wallet, as bought money. */

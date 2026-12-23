@@ -29,6 +29,10 @@ public final class MailKind {
     public static final String FRIEND_ASK = "friend_ask";
     public static final String FRIEND_YES = "friend_yes";
     public static final String FRIEND_MESSAGE = "friend_message";
+    /** Something of yours was bought. The server sends it when that happened in a store it keeps. */
+    public static final String STORE_SALE = "store_sale";
+    /** News of a job between players. Only the server sends it, and it only says that something is worth a look. */
+    public static final String JOB_NEWS = "job_news";
 
     private MailKind() {}
 

@@ -15,9 +15,12 @@ public record Config(int port, String store, String mongoUri, String mongoDb,
                      String stripeKey, String stripeWebhookSecret, String exworldStripeKey, boolean shopOpen,
                      String adminCheckoutSecret, String contactOwnerKey, String exworldAdminSecret,
                      Accounts accounts, boolean chatOpen, Ai ai, String publicUrl, String clientIpHeader, int proxyHops, int requestsPerMinute) {
-    /** @param oldRoutes the routes of the old games, which let anybody act as anybody */
+    /**
+     * @param oldRoutes       the routes of the old games, which let anybody act as anybody
+     * @param giftsAfterHours how old an account must be before it can pay other players
+     */
     public record Accounts(boolean oldRoutes, boolean protectOldPasswords, Set<String> owners, int sipPerDay,
-                           int elitePerDay) {}
+                           int elitePerDay, int giftsAfterHours) {}
 
     public record Ai(String openAiKey, String imageSource, String imageModel, int imagesPerHour, int imagesPerDay,
                      String chatModel, int chatsPerHour, int chatsPerDay, boolean tutorOn, String tutorKey,
@@ -25,6 +28,7 @@ public record Config(int port, String store, String mongoUri, String mongoDb,
 
     /** Where Atlas leaves room for the password in the address it shows. */
     private static final String PASSWORD_PLACE = "<db_password>";
+    private static final int DAY_HOURS = 24;
 
     /** Without a path. Unprotected http only for trying things on this computer. */
     private static final Pattern OWN_ADDRESS =
@@ -39,7 +43,8 @@ public record Config(int port, String store, String mongoUri, String mongoDb,
                 r.text("CONTACT_OWNER_KEY", ""), r.text("EXWORLD_ADMIN_SECRET", ""),
                 new Accounts(r.onOff("LEGACY_INSECURE_ROUTES", false), r.onOff("PROTECT_OLD_PASSWORDS", false),
                         r.names("OWNER_ACCOUNTS"), r.number("EARN_SIP_PER_DAY", 50_000, 0, 1_000_000_000),
-                        r.number("EARN_ELITE_PER_DAY", 500, 0, 1_000_000_000)),
+                        r.number("EARN_ELITE_PER_DAY", 500, 0, 1_000_000_000),
+                        r.number("GIFTS_AFTER_HOURS", DAY_HOURS, 0, 30 * DAY_HOURS)),
                 r.onOff("CHAT", true),
                 new Ai(r.text("OPENAI_API_KEY", ""), r.text("SUIN_IMAGE_SOURCE", "openai"),
                         r.text("SUIN_IMAGE_MODEL", "dall-e-3"), r.number("SUIN_IMAGE_PER_HOUR", 6, 1, 1000),
@@ -58,6 +63,8 @@ public record Config(int port, String store, String mongoUri, String mongoDb,
         // With nothing saved to disk, a real payment would be lost at the next restart.
         r.check(!c.store.equals("memory") || !(c.stripeKey.startsWith("sk_live_")
                 || c.exworldStripeKey.startsWith("sk_live_")), "live payment keys cannot be used with EXPLOX_STORE=memory");
+        r.check(c.store.equals("memory") || c.accounts.giftsAfterHours >= DAY_HOURS,
+                "GIFTS_AFTER_HOURS below 24 is only for trying things out with EXPLOX_STORE=memory");
         r.check(c.publicUrl.isEmpty() || OWN_ADDRESS.matcher(c.publicUrl).matches(),
                 "PUBLIC_URL must be this server's address, like https://example.com");
         r.check(c.ai.imageSource.equals("openai") || c.ai.imageSource.equals("free"),

@@ -17,7 +17,7 @@ import java.util.function.Function;
 /** Where each player's choices about others are kept: one document a player. Everybody who needs them asks here. */
 public final class SocialStore {
     /** What one player chose, as it was at {@code readAt}. */
-    public record Choices(boolean chatOff, Set<String> blocked, Map<People, Map<String, Long>> people, long readAt) {
+    public record Choices(boolean chatOff, boolean jobsOn, Set<String> blocked, Map<People, Map<String, Long>> people, long readAt) {
         public Map<String, Long> list(People which) {
             return people.get(which);
         }
@@ -69,7 +69,7 @@ public final class SocialStore {
         stored.path("blocked").forEach(b -> blocked.add(b.asText()));
         Map<People, Map<String, Long>> people = new EnumMap<>(People.class);
         for (People list : People.values()) people.put(list, list.read(stored));
-        return new Choices(stored.path("chatOff").asBoolean(), blocked, people, clock.millis());
+        return new Choices(stored.path("chatOff").asBoolean(), stored.path("jobsOn").asBoolean(), blocked, people, clock.millis());
     }
 
     private static String doc(String name) {

@@ -48,6 +48,8 @@ import com.cubby.explox.service.social.OsRoomService;
 import com.cubby.explox.service.social.SocialService;
 import com.cubby.explox.service.social.SocialStore;
 import com.cubby.explox.service.social.TalkRules;
+import com.cubby.explox.service.trade.JobService;
+import com.cubby.explox.service.trade.PlayerStoreService;
 import com.cubby.explox.service.wallet.WalletService;
 import com.cubby.explox.service.world.BossService;
 import com.cubby.explox.service.world.DeathDropService;
@@ -71,6 +73,7 @@ import com.cubby.explox.web.PlayerRoutes;
 import com.cubby.explox.web.Routes;
 import com.cubby.explox.web.ShopRoutes;
 import com.cubby.explox.web.TogetherRoutes;
+import com.cubby.explox.web.TradeRoutes;
 import com.cubby.explox.web.WorldRoutes;
 import java.time.Clock;
 import java.time.Duration;
@@ -106,6 +109,7 @@ public final class Application implements AutoCloseable {
     private final HttpApp http;
     private MultiplayerService multiplayer;
     private MessageService messages;
+    private JobService jobs;
 
     public Application(Config config, Backends backends, Clock clock) {
         this.config = config;
@@ -126,6 +130,7 @@ public final class Application implements AutoCloseable {
         // Soon after the start as well: a free host sleeps before an hour is over.
         timer.schedule(safely(messages::sweep), 1, TimeUnit.MINUTES);
         every(HOUR.toMillis(), messages::sweep);
+        every(MINUTE.toMillis(), jobs::sweep);
         if (config.accounts().protectOldPasswords()) {
             for (AccountRepository accounts : List.of(data.accounts(), data.exgunAccounts())) {
                 timer.execute(safely(new PasswordSweep(accounts, passwords)));
@@ -170,7 +175,8 @@ public final class Application implements AutoCloseable {
         SecretGate owner = secret(config.contactOwnerKey(), "Wrong key.", "Too many wrong keys \u2014 try again later.");
         WalletService wallet = new WalletService(data.wallets(), data.accounts(), data.entitlements(),
                 Map.of(Currency.SIP, (long) config.accounts().sipPerDay(),
-                        Currency.ELITE, (long) config.accounts().elitePerDay()), clock);
+                        Currency.ELITE, (long) config.accounts().elitePerDay()),
+                Duration.ofHours(config.accounts().giftsAfterHours()), clock);
         SocialStore choices = new SocialStore(data.world(), clock);
         SocialService social = new SocialService(choices, data.accounts());
         ModerationService moderation = new ModerationService(data.world(), clock);
@@ -208,6 +214,10 @@ public final class Application implements AutoCloseable {
                 limit(30, MINUTE));
         FortService forts = new FortService(data.world(), catalogs.world().forts(), new FortService.Limits(
                 limit(4, Duration.ofSeconds(1)), new Allowance(clock, 400, MINUTE), new Allowance(clock, 12, MINUTE)), clock);
+        jobs = new JobService(data.world(), catalogs.trade().jobs(), wallet, social, post,
+                new JobService.Limits(limit(60, MINUTE), limit(6, MINUTE), limit(3, TEN_MINUTES)), clock);
+        PlayerStoreService stores = new PlayerStoreService(data.world(), catalogs.trade().store(), wallet, social, post,
+                limit(60, MINUTE));
         return List.of(
                 new PlayerRoutes(explox, exgun, new PlayerRoutes.Belongings(wallet, entitlements, animator,
                         new VisitService(explox.saves(), social, publicText), checkout), limit(60, MINUTE)),
@@ -215,6 +225,7 @@ public final class Application implements AutoCloseable {
                         new TogetherRoutes.Live(presence, post, events, duels), new TogetherRoutes.Social(chat, social),
                         new TogetherRoutes.World(property, rules, forts, market)),
                 new FriendRoutes(explox.sessions(), friends, messages),
+                new TradeRoutes(explox.sessions(), stores, jobs),
                 new OwnerRoutes(owner, moderation, chat, messages, explox.signIn(), exgun.signIn()),
                 new AccountRoutes(new AccountRoutes.OldRealm(oldExplox, explox.saves()),
                         new AccountRoutes.OldRealm(oldExgun, exgun.saves()),

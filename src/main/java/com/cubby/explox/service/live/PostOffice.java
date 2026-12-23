@@ -97,11 +97,15 @@ public final class PostOffice {
 
     /** For money that has already arrived. */
     public void tellOfMoney(String from, String to, String kind, ObjectNode data) {
+        tellOf(from, to, kind, data);
+    }
+
+    /** For something that has already happened: a missing letter must not make the sender think it failed. */
+    public void tellOf(String from, String to, String kind, ObjectNode data) {
         try {
             boxes.deliver(to, kind, from, data);
         } catch (Rejected full) {
-            // The money has arrived, so a missing letter must not make the sender think it failed.
-            LOG.warn("a letter about money could not be delivered: {}", full.error());
+            LOG.warn("a letter could not be delivered: {}", full.error());
         }
     }
 }

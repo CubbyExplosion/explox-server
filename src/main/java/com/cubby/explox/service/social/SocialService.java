@@ -8,7 +8,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ArrayNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 
-/** Each player's own choices about others: whom they block, and whether they want chat at all. */
+/** Each player's own choices about others: whom they block, whether they want chat at all, and offers of work. */
 public final class SocialService {
     private static final int MAX_BLOCKED = 200;
 
@@ -61,6 +61,15 @@ public final class SocialService {
 
     public boolean chatOff(String name) {
         return store.of(name).chatOff();
+    }
+
+    /** Whether others may offer this player work. Nobody may until the player has said so. */
+    public boolean wantsJobs(String name) {
+        return store.of(name).jobsOn();
+    }
+
+    public void setJobs(String name, boolean on) {
+        store.update(name, c -> c.put("jobsOn", on));
     }
 
     /** Whether either of the two blocked the other. Then neither gets to see or reach the other. */
